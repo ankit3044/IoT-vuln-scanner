@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Scan Results</title>
+</head>
+<body>
+  <h1>Results for {{ target }}</h1>
+  <a href="{{ url_for('index') }}">← New Scan</a>
+  <h2>Open Ports</h2>
+  {% if ports %}
+  <ul>
+    {% for p in ports %}
+      <li>{{ p.port }} - {{ p.status }} {% if p.banner %} ({{ p.banner }}){% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No common ports open.</p>
+  {% endif %}
+
+  {% if shodan %}
+  <h2>Shodan Exposure</h2>
+  <pre>{{ shodan | tojson(indent=2) }}</pre>
+  {% endif %}
+</body>
+</html>
